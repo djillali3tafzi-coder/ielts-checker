@@ -91,22 +91,21 @@ def check_availability() -> None:
 
             if any(marker in lower_text for marker in no_tests_markers):
                 print("Result: No standard IELTS Academic tests available in Algeria.")
+                send_telegram("makach rdv ❌")
                 return
 
             positive_markers = ["algiers", "book", "choose date", "select", "dzd"]
             if any(marker in lower_text for marker in positive_markers):
                 snippet = " ".join(body_text.split())[:400]
                 print(f"SLOTS DETECTED! Snippet: {snippet}")
-                send_telegram(
-                    f"🚨 IELTS Academic RDV Found (Algeria / Algiers)!\n\n"
-                    f"Book now: {URL}\n\n"
-                    f"Preview: {snippet}"
-                )
+                send_telegram(f"kayn rdv ✅\n{URL}")
             else:
-                print("Page loaded, but availability state was unclear. No alert sent.")
+                print("Page loaded, but availability state was unclear.")
+                send_telegram("makach rdv ❌")
 
         except PlaywrightTimeout as e:
             print(f"Timeout while checking page: {e}", file=sys.stderr)
+            send_telegram("⚠️ Erreur timeout lors de la vérification IELTS.")
             sys.exit(1)
         finally:
             browser.close()
